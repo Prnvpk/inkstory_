@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import AppointmentPage from "./AppointmentPage.jsx";
+import FeedbackPage from "./FeedbackPage.jsx";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -32,6 +34,12 @@ const works = [
 ];
 
 export default function App() {
+  if (window.location.pathname === "/appointment") return <AppointmentPage />;
+  if (window.location.pathname === "/feedback") return <FeedbackPage />;
+  return <HomePage />;
+}
+
+function HomePage() {
   const [apiMessage, setApiMessage] = useState("Connecting to studio...");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -62,13 +70,16 @@ export default function App() {
           <a href="#about" className="transition hover:text-[#d9ff43]">
             The Studio
           </a>
-          <a href="#booking" className="transition hover:text-[#d9ff43]">
+          <a href="/appointment" className="transition hover:text-[#d9ff43]">
             Booking
+          </a>
+          <a href="/feedback" className="transition hover:text-[#d9ff43]">
+            Feedback
           </a>
         </nav>
 
         <a
-          href="#booking"
+          href="/appointment"
           className="hidden border border-white/40 px-5 py-3 text-xs font-bold uppercase tracking-widest transition hover:bg-white hover:text-black md:block"
         >
           Book a Session ↗
@@ -86,7 +97,8 @@ export default function App() {
           <nav className="absolute left-0 top-full flex w-full flex-col gap-5 border-b border-white/20 bg-[#080808] p-6 text-sm uppercase tracking-widest md:hidden">
             <a href="#works" onClick={() => setMenuOpen(false)}>Our Work</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>The Studio</a>
-            <a href="#booking" onClick={() => setMenuOpen(false)}>Booking</a>
+            <a href="/appointment" onClick={() => setMenuOpen(false)}>Booking</a>
+            <a href="/feedback" onClick={() => setMenuOpen(false)}>Feedback</a>
           </nav>
         )}
       </header>
@@ -210,7 +222,7 @@ export default function App() {
             make your mark?
           </h2>
           <a
-            href="mailto:hello@inkstory.example?subject=Tattoo%20appointment%20request"
+            href="/appointment"
             className="inline-flex w-fit items-center gap-3 border border-black px-6 py-4 text-xs font-black uppercase tracking-widest transition hover:bg-black hover:text-white"
           >
             Start a booking <ArrowUpRight size={18} />
@@ -224,6 +236,7 @@ export default function App() {
       <footer className="flex flex-col justify-between gap-6 px-5 py-8 text-xs uppercase tracking-widest text-white/50 sm:px-10 md:flex-row lg:px-16">
         <span>INK STORY. © {new Date().getFullYear()}</span>
         <span>Every tattoo tells a story.</span>
+        <a href="/feedback" className="hover:text-[#d9ff43]">Leave feedback</a>
         <a href="#home" className="hover:text-[#d9ff43]">Back to top ↑</a>
       </footer>
     </main>
