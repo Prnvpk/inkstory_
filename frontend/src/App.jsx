@@ -16,14 +16,13 @@ const API_URL =
 
 const works = [
   {
-    title: "Fine Line",
-    category: "DELICATE DETAILS",
-    image:
-      "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=900&q=85",
-  },
-  {
     title: "Blackwork",
     category: "BOLD EXPRESSION",
+    image: "/photos/DFFF.jpeg",
+  },
+  {
+    title: "Fine Line",
+    category: "DELICATE DETAILS",
     image:
       "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=900&q=85",
   },
