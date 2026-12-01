@@ -11,3 +11,13 @@ frontend/dist/
 !.env.example
 backend/media/
 *.log
+.coverage
+coverage/
+htmlcov/
+.DS_Store
+Thumbs.db
+*.sqlite3-journal
+*.pem
+*.key
+staticfiles/
+backend/staticfiles/
